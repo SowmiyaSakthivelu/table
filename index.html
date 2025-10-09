@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.3/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.4/css/buttons.dataTables.min.css">
+    <!--css-->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./addemployee.html">
+    <!--fontAwsome link-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Employee Management System</h1>
+            <p class="subtitle">Interactive DataTable with CRUD Operations & Export Features</p>
+
+        </header>
+
+        <div class="table-container">
+            <!-- Add New Employee Button -->
+            <div class="addemployee">
+                <button id="btn-add" class="btn-add">➕ Add New Employee</button>
+            </div>
+
+
+            <table id="employeeTable" class="display">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Position</th>
+                        <th>Office</th>
+                        <th>Age</th>
+                        <th>Start Date</th>
+                        <th>Salary</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-id="1">
+                        <td>1</td>
+                        <td>Alex Johnson</td>
+                        <td>Software Engineer</td>
+                        <td>New York</td>
+                        <td>28</td>
+                        <td>2021/03/15</td>
+                        <td>$85,000</td>
+                        <td>
+                            <button class="btn-view" data-id="1">👁️ View</button>
+                            <button class="btn-edit" data-id="1">✏️ Edit</button>
+                            <button class="btn-delete" data-id="1">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="2">
+                        <td>2</td>
+                        <td>Sarah Williams</td>
+                        <td>Product Manager</td>
+                        <td>San Francisco</td>
+                        <td>32</td>
+                        <td>2019/08/22</td>
+                        <td>$95,000</td>
+                        <td>
+                            <button class="btn-view" data-id="2">👁️ View</button>
+                            <button class="btn-edit" data-id="2">✏️ Edit</button>
+                            <button class="btn-delete" data-id="2">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="3">
+                        <td>3</td>
+                        <td>Michael Chen</td>
+                        <td>UX Designer</td>
+                        <td>London</td>
+                        <td>29</td>
+                        <td>2020/11/05</td>
+                        <td>$78,000</td>
+                        <td>
+                            <button class="btn-view" data-id="3">👁️ View</button>
+                            <button class="btn-edit" data-id="3">✏️ Edit</button>
+                            <button class="btn-delete" data-id="3">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="4">
+                        <td>4</td>
+                        <td>Emily Rodriguez</td>
+                        <td>Marketing Specialist</td>
+                        <td>Singapore</td>
+                        <td>26</td>
+                        <td>2022/01/10</td>
+                        <td>$65,000</td>
+                        <td>
+                            <button class="btn-view" data-id="4">👁️ View</button>
+                            <button class="btn-edit" data-id="4">✏️ Edit</button>
+                            <button class="btn-delete" data-id="4">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="5">
+                        <td>5</td>
+                        <td>David Kim</td>
+                        <td>Financial Analyst</td>
+                        <td>Tokyo</td>
+                        <td>31</td>
+                        <td>2018/05/18</td>
+                        <td>$82,000</td>
+                        <td>
+                            <button class="btn-view" data-id="5">👁️ View</button>
+                            <button class="btn-edit" data-id="5">✏️ Edit</button>
+                            <button class="btn-delete" data-id="5">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="6">
+                        <td>6</td>
+                        <td>Jessica Patel</td>
+                        <td>HR Coordinator</td>
+                        <td>Sydney</td>
+                        <td>27</td>
+                        <td>2021/09/30</td>
+                        <td>$60,000</td>
+                        <td>
+                            <button class="btn-view" data-id="6">👁️ View</button>
+                            <button class="btn-edit" data-id="6">✏️ Edit</button>
+                            <button class="btn-delete" data-id="6">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="7">
+                        <td>7</td>
+                        <td>Robert Garcia</td>
+                        <td>Sales Manager</td>
+                        <td>Chicago</td>
+                        <td>35</td>
+                        <td>2017/12/03</td>
+                        <td>$90,000</td>
+                        <td>
+                            <button class="btn-view" data-id="7">👁️ View</button>
+                            <button class="btn-edit" data-id="7">✏️ Edit</button>
+                            <button class="btn-delete" data-id="7">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="8">
+                        <td>8</td>
+                        <td>Lisa Thompson</td>
+                        <td>Content Writer</td>
+                        <td>Berlin</td>
+                        <td>24</td>
+                        <td>2022/07/12</td>
+                        <td>$55,000</td>
+                        <td>
+                            <button class="btn-view" data-id="8">👁️ View</button>
+                            <button class="btn-edit" data-id="8">✏️ Edit</button>
+                            <button class="btn-delete" data-id="8">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="9">
+                        <td>9</td>
+                        <td>James Wilson</td>
+                        <td>DevOps Engineer</td>
+                        <td>Austin</td>
+                        <td>30</td>
+                        <td>2020/02/28</td>
+                        <td>$88,000</td>
+                        <td>
+                            <button class="btn-view" data-id="9">👁️ View</button>
+                            <button class="btn-edit" data-id="9">✏️ Edit</button>
+                            <button class="btn-delete" data-id="9">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="10">
+                        <td>10</td>
+                        <td>Olivia Martinez</td>
+                        <td>Customer Support</td>
+                        <td>Paris</td>
+                        <td>25</td>
+                        <td>2021/11/14</td>
+                        <td>$58,000</td>
+                        <td>
+                            <button class="btn-view" data-id="10">👁️ View</button>
+                            <button class="btn-edit" data-id="10">✏️ Edit</button>
+                            <button class="btn-delete" data-id="10">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="11">
+                        <td>11</td>
+                        <td>Daniel Lee</td>
+                        <td>Data Scientist</td>
+                        <td>Seattle</td>
+                        <td>33</td>
+                        <td>2019/04/20</td>
+                        <td>$92,000</td>
+                        <td>
+                            <button class="btn-view" data-id="11">👁️ View</button>
+                            <button class="btn-edit" data-id="11">✏️ Edit</button>
+                            <button class="btn-delete" data-id="11">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                    <tr data-id="12">
+                        <td>12</td>
+                        <td>Sophia Brown</td>
+                        <td>Project Coordinator</td>
+                        <td>Dubai</td>
+                        <td>28</td>
+                        <td>2020/08/05</td>
+                        <td>$70,000</td>
+                        <td>
+                            <button class="btn-view" data-id="12">👁️ View</button>
+                            <button class="btn-edit" data-id="12">✏️ Edit</button>
+                            <button class="btn-delete" data-id="12">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>Employee Management System | CRUD Operations | Export to Excel, PDF, Print</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Dependencies -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.3/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/buttons.colVis.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize DataTable with Buttons
+            const table = $('#employeeTable').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'copy',
+                        text: '📋 Copy',
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'csv',
+                        text: '📄 CSV',
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'excel',
+                        text: '📊 Excel',
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'pdf',
+                        text: '📕 PDF',
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'print',
+                        text: '🖨️ Print',
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'colvis',
+                        text: '👁️ Columns',
+                        className: 'dt-button'
+                    }
+                ],
+                pageLength: 5,
+                lengthMenu: [[5, 10, 15, -1], [5, 10, 15, "All"]],
+                language: {
+                    search: "Filter records:",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    infoEmpty: "Showing 0 to 0 of 0 entries",
+                    infoFiltered: "(filtered from _MAX_ total entries)",
+                    zeroRecords: "No matching records found",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                },
+                // Important: Disable automatic width calculation
+                autoWidth: false
+            });
+
+            // Navigate to Add Employee page
+            $('#btn-add').on('click', function () {
+                window.location.href = 'addemployee.html';
+            });
+
+            // VIEW: View Employee Details
+            $(document).on('click', '.btn-view', function () {
+                const id = $(this).data('id');
+                alert(`Viewing employee details for ID: ${id}`);
+            });
+
+            // DELETE: Delete Employee
+            $(document).on('click', '.btn-delete', function () {
+                const id = $(this).data('id');
+                if (confirm(`Are you sure you want to delete employee #${id}? This action cannot be undone.`)) {
+                    table.row($(this).closest('tr')).remove().draw();
+                    alert(`Employee #${id} has been deleted.`);
+                }
+            });
+
+            // EDIT: Show Edit Form
+            let currentEditRow = null;
+
+            $(document).on('click', '.btn-edit', function () {
+                const id = $(this).data('id');
+                const row = $(this).closest('tr');
+
+                // If there's already an edit form open, close it
+                if (currentEditRow && currentEditRow !== row) {
+                    // Remove existing form
+                    currentEditRow.next('.edit-form-container').remove();
+                }
+
+                // If clicking on the same row, toggle the form
+                if (currentEditRow === row) {
+                    row.next('.edit-form-container').remove();
+                    currentEditRow = null;
+                    return;
+                }
+
+                // Create edit form as a proper table row
+                const formData = {
+                    id: row.find('td:eq(0)').text(),
+                    name: row.find('td:eq(1)').text(),
+                    position: row.find('td:eq(2)').text(),
+                    office: row.find('td:eq(3)').text(),
+                    age: row.find('td:eq(4)').text(),
+                    startDate: row.find('td:eq(5)').text(),
+                    salary: row.find('td:eq(6)').text().replace('$', '').replace(',', '')
+                };
+
+                const editForm = `
+                <tr class="edit-form-container">
+                    <td colspan="8" class="edit-form-cell">
+                        <form class="edit-form" data-id="${id}">
+                            <div class="form-field">
+                                <label for="edit-name-${id}">Name</label>
+                                <input type="text" id="edit-name-${id}" name="name" value="${formData.name}" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="edit-position-${id}">Position</label>
+                                <input type="text" id="edit-position-${id}" name="position" value="${formData.position}" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="edit-office-${id}">Office</label>
+                                <select id="edit-office-${id}" name="office" required>
+                                    <option value="New York" ${formData.office === 'New York' ? 'selected' : ''}>New York</option>
+                                    <option value="San Francisco" ${formData.office === 'San Francisco' ? 'selected' : ''}>San Francisco</option>
+                                    <option value="London" ${formData.office === 'London' ? 'selected' : ''}>London</option>
+                                    <option value="Singapore" ${formData.office === 'Singapore' ? 'selected' : ''}>Singapore</option>
+                                    <option value="Tokyo" ${formData.office === 'Tokyo' ? 'selected' : ''}>Tokyo</option>
+                                    <option value="Sydney" ${formData.office === 'Sydney' ? 'selected' : ''}>Sydney</option>
+                                    <option value="Chicago" ${formData.office === 'Chicago' ? 'selected' : ''}>Chicago</option>
+                                    <option value="Berlin" ${formData.office === 'Berlin' ? 'selected' : ''}>Berlin</option>
+                                    <option value="Austin" ${formData.office === 'Austin' ? 'selected' : ''}>Austin</option>
+                                    <option value="Paris" ${formData.office === 'Paris' ? 'selected' : ''}>Paris</option>
+                                    <option value="Seattle" ${formData.office === 'Seattle' ? 'selected' : ''}>Seattle</option>
+                                    <option value="Dubai" ${formData.office === 'Dubai' ? 'selected' : ''}>Dubai</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="edit-age-${id}">Age</label>
+                                <input type="number" id="edit-age-${id}" name="age" value="${formData.age}" min="18" max="65" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="edit-startDate-${id}">Start Date</label>
+                                <input type="date" id="edit-startDate-${id}" name="startDate" value="${formatDateForInput(formData.startDate)}" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="edit-salary-${id}">Salary ($)</label>
+                                <input type="number" id="edit-salary-${id}" name="salary" value="${formData.salary}" min="30000" step="1000" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-update">Update</button>
+                                <button type="button" class="btn-cancel">Cancel</button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>`;
+
+                // Insert form as a table row after the current row
+                row.after(editForm);
+                currentEditRow = row;
+
+                // Focus on the first input
+                row.next('.edit-form-container').find('input:first').focus();
+            });
+
+            // Format date for input field (YYYY-MM-DD)
+            function formatDateForInput(dateStr) {
+                // Convert "2021/03/15" to "2021-03-15"
+                return dateStr.replace(/\//g, '-');
+            }
+
+            // Handle form submission (Update)
+            $(document).on('submit', '.edit-form', function (e) {
+                e.preventDefault();
+                const form = $(this);
+                const id = form.data('id');
+                const row = $(`.btn-edit[data-id="${id}"]`).closest('tr');
+
+                // Get form values
+                const name = form.find('[name="name"]').val();
+                const position = form.find('[name="position"]').val();
+                const office = form.find('[name="office"]').val();
+                const age = form.find('[name="age"]').val();
+                const startDate = form.find('[name="startDate"]').val();
+                const salary = form.find('[name="salary"]').val();
+
+                // Update the table row
+                row.find('td:eq(1)').text(name);
+                row.find('td:eq(2)').text(position);
+                row.find('td:eq(3)').text(office);
+                row.find('td:eq(4)').text(age);
+                row.find('td:eq(5)').text(startDate.replace(/-/g, '/'));
+                row.find('td:eq(6)').text(`$${parseInt(salary).toLocaleString()}`);
+
+                // Remove the form
+                form.closest('.edit-form-container').remove();
+                currentEditRow = null;
+
+                alert(`Employee #${id} has been updated successfully!`);
+            });
+
+            // Handle Cancel button
+            $(document).on('click', '.btn-cancel', function () {
+                $(this).closest('.edit-form-container').remove();
+                currentEditRow = null;
+            });
+        });
+    </script>
+</body>
+
+</html>

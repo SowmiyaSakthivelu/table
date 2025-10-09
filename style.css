@@ -1,0 +1,325 @@
+
+:root {
+    --primaryColor: #ffffff;
+    --secondaryColor: #dc3545;
+    --tertiaryColor: #666666;
+    --darkColor: #000000;
+    --lightColor: #ffffff;
+    --regularFont: 1.6rem;
+    --headingFont: 4rem;
+    --ffPrimary: "Playfair Display", serif;
+    --ffSecondary: "Inter", sans-serif;
+    --border: 1px solid var(--primaryColor);
+    --borderRadius: 0.5rem;
+    --primaryShadow: 0 4px 8px rgba(20, 71, 108, 0.15);
+    --secondaryShadow: 0 8px 16px rgba(20, 71, 108, 0.2);
+    --sidebarWidth: 250px;
+    --sidebarBg: #f8f8f8;
+    --sidebarActiveBg: #e0e0e0;
+    --sidebarTextColor: #333;
+    --sidebarActiveColor: var(--primaryColor);
+}
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--ffSecondary);
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: var(--tertiaryColor);
+    font-size: var(--regularFont);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--lightColor);
+    border-radius: var(--borderRadius);
+    box-shadow: var(--secondaryShadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: var(--primaryColor);
+    color: var(--lightColor);
+    padding: 2.5rem 3rem;
+    text-align: center;
+    border-bottom: 2px solid rgb(194,14,14) ;
+    margin: 0rem 2rem;
+
+}
+
+h1 {
+    font-family: var(--ffPrimary);
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+color: var(--darkColor);
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    opacity: 0.9;
+    font-weight: 500;
+    color: var(--darkColor);
+    
+ 
+}
+
+.table-container {
+    padding: 2.5rem ;
+    flex-grow: 1;
+}
+
+.addemployee{
+    display: flex;
+    justify-content: end;
+    margin-bottom: 1rem;
+}
+
+/* Make sure the table container can grow */
+.dataTables_wrapper {
+    overflow: visible !important;
+}
+
+table.dataTable {
+    /* table-layout: fixed; */
+}
+
+/* CRUD Button Styles */
+.btn-add, .btn-view, .btn-edit, .btn-delete {
+    padding: 0.5rem 0.8rem;
+    margin: 0 0.2rem;
+    border: none;
+    border-radius: var(--borderRadius);
+    font-family: var(--ffSecondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.btn-add {
+    background-color: #28a745;
+    color: white;
+    
+}
+
+.btn-view {
+    background-color: #04a1a1b7;
+    color: white;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-add:hover { background-color: #218838; }
+.btn-view:hover { background-color: #5a6268; }
+.btn-edit:hover { background-color: #e0a800; }
+.btn-delete:hover { background-color: #c82333; }
+
+/* DataTables Overrides */
+.dt-buttons {
+    /* background-color: #dc3545; */
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: end;
+    align-items: end;
+}
+
+.dt-button {
+
+    background-color: var(--secondaryColor) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: var(--borderRadius) !important;
+    padding: 0.6rem 1rem !important;
+    margin: 0 0.3rem !important;
+    font-weight: 600 !important;
+    font-size: 1.3rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.dt-button:hover {
+    background-color: #a0121c !important;
+    transform: translateY(-2px);
+}
+
+/* Edit Form Styles - Now as a proper table row */
+.edit-form-container {
+    display: table-row !important;
+    background-color: #f8f9fa !important;
+}
+
+.edit-form-cell {
+    display: table-cell !important;
+    padding: 1.5rem !important;
+    border-top: 1px solid #e0e0e0 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    background-color: #f8f9fa !important;
+    vertical-align: top !important;
+}
+
+.edit-form {
+    display: flex;
+    /* flex-wrap: wrap; */
+    gap: 2rem;
+    align-items: end;
+    width: 100%;
+}
+
+.form-field {
+    flex: 1;
+    min-width: 150px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--tertiaryColor);
+    font-size: 1.3rem;
+}
+
+.form-field input, 
+.form-field select {
+    width: 100%;
+    padding: 0.7rem;
+    border: var(--border);
+    border-radius: var(--borderRadius);
+    font-family: var(--ffSecondary);
+    font-size: 1.3rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.8rem;
+    /* margin-top: 1rem; */
+    width: 50%;
+  
+}
+
+.btn-update {
+    background-color: var(--secondaryColor);
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: var(--borderRadius);
+    font-family: var(--ffSecondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-weight: 600;
+    flex: 1;
+    
+}
+
+.btn-update:hover {
+    background-color: #a0121c;
+}
+
+.btn-cancel {
+    background-color: #6c757d;
+    color: white;
+    /* padding: 0.7rem 1.2rem; */
+    border: none;
+    border-radius: var(--borderRadius);
+    font-family: var(--ffSecondary);
+    font-size: 1.3rem;
+    cursor: pointer;
+    font-weight: 600;
+     flex: 1; 
+    
+}
+
+.btn-cancel:hover {
+    background-color: #5a6268;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    color: var(--tertiaryColor);
+    font-size: 1.3rem;
+    font-weight: 500;
+    border-top: 1px solid #e0e0e0;
+}
+
+.dt-info{
+    /* color: #e0a800; */
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body {
+        padding: 1.5rem;
+    }
+    
+    .container {
+        border-radius: 0.8rem;
+    }
+    
+    header {
+        padding: 1.8rem;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .table-container {
+        padding: 1.5rem;
+    }
+    
+    .btn-add, .btn-view, .btn-edit, .btn-delete {
+        padding: 0.4rem 0.6rem;
+        font-size: 1.1rem;
+    }
+    
+    .edit-form {
+        flex-direction: column;
+    }
+    
+    .form-field {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .dt-button {
+        padding: 0.5rem 0.8rem !important;
+        font-size: 1.2rem !important;
+    }
+}

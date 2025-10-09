@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Employee</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primaryColor: #D21825;
+            --secondaryColor: #e98c92;
+            --tertiaryColor: #666666;
+            --darkColor: #000000;
+            --lightColor: #ffffff;
+            --regularFont: 1.6rem;
+            --headingFont: 4rem;
+            --ffPrimary: "Playfair Display", serif;
+            --ffSecondary: "Inter", sans-serif;
+            --border: 1px solid var(--primaryColor);
+            --borderRadius: 0.5rem;
+            --primaryShadow: 0 4px 8px rgba(20, 71, 108, 0.15);
+            --secondaryShadow: 0 8px 16px rgba(20, 71, 108, 0.2);
+            --sidebarWidth: 250px;
+            --sidebarBg: #f8f8f8;
+            --sidebarActiveBg: #e0e0e0;
+            --sidebarTextColor: #333;
+            --sidebarActiveColor: var(--primaryColor);
+        }
+
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--ffSecondary);
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: var(--tertiaryColor);
+            font-size: var(--regularFont);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--lightColor);
+            border-radius: var(--borderRadius);
+            box-shadow: var(--secondaryShadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--lightColor);
+            color: var(--lightColor);
+            padding: 2.5rem 3rem;
+            text-align: center;
+            border-bottom: 2px solid rgb(194, 14, 14);
+            margin: 0rem 2rem;
+
+        }
+
+        h1 {
+            font-family: var(--ffPrimary);
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            color: var(--darkColor);
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            font-weight: 500;
+            color: var(--darkColor);
+            
+        }
+
+        .form-container {
+            padding: 2.5rem;
+            flex-grow: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--tertiaryColor);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: var(--border);
+            border-radius: var(--borderRadius);
+            font-family: var(--ffSecondary);
+            font-size: 1.4rem;
+            box-sizing: border-box;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--borderRadius);
+            font-family: var(--ffSecondary);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--primaryColor);
+            color: var(--lightColor);
+        }
+
+        .btn-primary:hover {
+            background-color: #a0121c;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: var(--lightColor);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            color: var(--tertiaryColor);
+            font-size: 1.3rem;
+            font-weight: 500;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem;
+            }
+
+            .container {
+                border-radius: 0.8rem;
+            }
+
+            header {
+                padding: 1.8rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Add New Employee</h1>
+            <p class="subtitle">Fill in the details below to add a new employee</p>
+        </header>
+
+        <div class="form-container">
+            <form id="employeeForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="position">Position *</label>
+                    <input type="text" id="position" name="position" required>
+                </div>
+
+                <div class="form-group ">
+                    <label for="office">Office *</label>
+                    <select id="office" name="office" required>
+                        <option value="">Select Office</option>
+                        <option value="New York">New York</option>
+                        <option value="San Francisco">San Francisco</option>
+                        <option value="London">London</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="Tokyo">Tokyo</option>
+                        <option value="Sydney">Sydney</option>
+                        <option value="Chicago">Chicago</option>
+                        <option value="Berlin">Berlin</option>
+                        <option value="Austin">Austin</option>
+                        <option value="Paris">Paris</option>
+                        <option value="Seattle">Seattle</option>
+                        <option value="Dubai">Dubai</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <input type="number" id="age" name="age" min="18" max="65" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="startDate">Start Date *</label>
+                    <input type="date" id="startDate" name="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Salary *</label>
+                    <input type="number" id="salary" name="salary" min="30000" step="1000" required>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn btn-primary">✅ Save Employee</button>
+                    <button type="button" id="btn-back" class="btn btn-secondary">⬅️ Back to Dashboard</button>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <p>Employee Management System | Add New Employee</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Back to Dashboard button
+            document.getElementById('btn-back').addEventListener('click', function () {
+                window.location.href = 'index.html';
+            });
+
+            // Form submission
+            document.getElementById('employeeForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // In a real application, you would send this data to a server
+                // For this demo, we'll just show an alert and redirect
+                const formData = new FormData(this);
+                const name = formData.get('name');
+
+                alert(`Employee "${name}" has been successfully added!`);
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+
+</html>
